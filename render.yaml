@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: stock-manager-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: AUTH_USERNAME
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: AUTH_TOKEN_SECRET
+        sync: false
+
+  - type: static
+    name: stock-manager-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: stock-manager-api
+          property: host
